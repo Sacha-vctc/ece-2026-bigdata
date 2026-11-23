@@ -12,3 +12,7 @@ logs/
 *.duckdb
 !lab_medallion/seeds/*.csv
 warehouse/*/*/data/
+.aws/
+.ivy2/
+.spark-tmp/
+.polaris-credentials.env

@@ -1,0 +1,310 @@
+
+======================================================================
+Catalog
+======================================================================
++---------+
+|namespace|
++---------+
+|   silver|
++---------+
+
+
+======================================================================
+Create an Iceberg table
+======================================================================
++------+--------+
+|orders|quantity|
++------+--------+
+|  2830|    8618|
++------+--------+
+
+
+======================================================================
+Inspect the files
+======================================================================
+     84055  warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet
+      1916  warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet
+      7349  warehouse/silver/orders/metadata/51547ed8-d0fb-425a-803e-a9e3b2bb7f3b-m0.avro
+      7294  warehouse/silver/orders/metadata/a6baa6e2-2caf-4387-beb1-af429a01a17d-m0.avro
+      4530  warehouse/silver/orders/metadata/snap-1518028581839795870-1-a6baa6e2-2caf-4387-beb1-af429a01a17d.avro
+      4457  warehouse/silver/orders/metadata/snap-2253097167504153472-1-51547ed8-d0fb-425a-803e-a9e3b2bb7f3b.avro
+      1935  warehouse/silver/orders/metadata/v1.metadata.json
+      3005  warehouse/silver/orders/metadata/v2.metadata.json
+         1  warehouse/silver/orders/metadata/version-hint.text
+-> 2 data file(s), 7 metadata file(s)
+
+======================================================================
+Explore Iceberg metadata
+======================================================================
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id          |operation|committed_at           |added|total|
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|2253097167504153472|NULL               |overwrite|2026-11-06 13:04:29.066|2829 |2829 |
+|1518028581839795870|2253097167504153472|append   |2026-11-06 13:04:47.262|1    |2830 |
++-------------------+-------------------+---------+-----------------------+-----+-----+
+
++--------------------------------------------------------------------------------------------------------------------+-----------+------------+------------------+
+|file_path                                                                                                           |file_format|record_count|file_size_in_bytes|
++--------------------------------------------------------------------------------------------------------------------+-----------+------------+------------------+
+|s3a://user-s-vucetic-ece/warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet|PARQUET    |1           |1916              |
+|s3a://user-s-vucetic-ece/warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet |PARQUET    |2829        |84055             |
++--------------------------------------------------------------------------------------------------------------------+-----------+------------+------------------+
+
+Snapshots: 2
+Data files of the current table: 2
+
+======================================================================
+Create a second snapshot
+======================================================================
++--------------------+--------------------+--------------------+--------+---------+
+|            order_id|             user_id|          ordered_at|quantity|  product|
++--------------------+--------------------+--------------------+--------+---------+
+|11111111-1111-111...|bdd640fb-0667-4ad...|2026-11-06 13:04:...|       3|   cookie|
+|00060d5a-02b3-494...|f53d4330-cdda-44b...|2020-01-28 12:31:...|       2|   cookie|
+|0011be30-e268-492...|5f733a3e-5d28-4aa...|2020-04-18 22:51:...|       5|    bread|
+|002394e2-2ad9-468...|90164161-cfa7-41c...|2020-02-24 01:03:...|       4|   cookie|
+|0041f5d4-9549-463...|aab612c9-415d-474...|2020-03-17 18:29:...|       2|croissant|
++--------------------+--------------------+--------------------+--------+---------+
+only showing top 5 rows
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id          |operation|committed_at           |added|total|
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|2253097167504153472|NULL               |overwrite|2026-11-06 13:04:29.066|2829 |2829 |
+|1518028581839795870|2253097167504153472|append   |2026-11-06 13:04:47.262|1    |2830 |
+|8414721645107719496|1518028581839795870|append   |2026-11-23 15:12:30.058|3    |2833 |
++-------------------+-------------------+---------+-----------------------+-----+-----+
+
++--------+
+|count(1)|
++--------+
+|    2833|
++--------+
+
+Original data files still referenced: True
+Data files: before 2 -> after 3
+      1954  warehouse/silver/orders/data/00000-11-654ffe47-ebb3-4bea-b5ac-3d67f78a9202-0-00001.parquet
+     84055  warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet
+      1916  warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet
+      7349  warehouse/silver/orders/metadata/51547ed8-d0fb-425a-803e-a9e3b2bb7f3b-m0.avro
+      7335  warehouse/silver/orders/metadata/91dae6f2-2cb1-496c-87b8-1cf3c09e2017-m0.avro
+      7294  warehouse/silver/orders/metadata/a6baa6e2-2caf-4387-beb1-af429a01a17d-m0.avro
+      4530  warehouse/silver/orders/metadata/snap-1518028581839795870-1-a6baa6e2-2caf-4387-beb1-af429a01a17d.avro
+      4457  warehouse/silver/orders/metadata/snap-2253097167504153472-1-51547ed8-d0fb-425a-803e-a9e3b2bb7f3b.avro
+      4584  warehouse/silver/orders/metadata/snap-8414721645107719496-1-91dae6f2-2cb1-496c-87b8-1cf3c09e2017.avro
+      1935  warehouse/silver/orders/metadata/v1.metadata.json
+      3005  warehouse/silver/orders/metadata/v2.metadata.json
+      4069  warehouse/silver/orders/metadata/v3.metadata.json
+         1  warehouse/silver/orders/metadata/version-hint.text
+-> 3 data file(s), 10 metadata file(s)
+
+======================================================================
+Time travel
+======================================================================
+[Row(snapshot_id=2253097167504153472), Row(snapshot_id=1518028581839795870), Row(snapshot_id=8414721645107719496)]
++-------------------+
+|rows_first_snapshot|
++-------------------+
+|               2829|
++-------------------+
+
++------------+
+|rows_current|
++------------+
+|        2833|
++------------+
+
+
+======================================================================
+Schema evolution
+======================================================================
++----------+---------+-------+
+|  col_name|data_type|comment|
++----------+---------+-------+
+|  order_id|   string|   NULL|
+|   user_id|   string|   NULL|
+|ordered_at|timestamp|   NULL|
+|  quantity|      int|   NULL|
+|   product|   string|   NULL|
+|    source|   string|   NULL|
++----------+---------+-------+
+
++------+----+
+|source|rows|
++------+----+
+| spark|   1|
+|  NULL|2833|
++------+----+
+
+Existing data files rewritten by ADD COLUMN: False
++-----------------------+--------------------------------------------------------------------------+
+|timestamp              |file                                                                      |
++-----------------------+--------------------------------------------------------------------------+
+|2026-11-06 13:04:29.067|s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v1.metadata.json|
+|2026-11-06 13:04:47.262|s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v2.metadata.json|
+|2026-11-23 15:12:30.069|s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v3.metadata.json|
+|2026-11-23 15:12:34.394|s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v4.metadata.json|
+|2026-11-23 15:12:36.148|s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v5.metadata.json|
++-----------------------+--------------------------------------------------------------------------+
+
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id          |operation|committed_at           |added|total|
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|2253097167504153472|NULL               |overwrite|2026-11-06 13:04:29.066|2829 |2829 |
+|1518028581839795870|2253097167504153472|append   |2026-11-06 13:04:47.262|1    |2830 |
+|8414721645107719496|1518028581839795870|append   |2026-11-23 15:12:30.058|3    |2833 |
+|3433385374990581503|8414721645107719496|append   |2026-11-23 15:12:36.147|1    |2834 |
++-------------------+-------------------+---------+-----------------------+-----+-----+
+
+
+======================================================================
+Compare Iceberg with Parquet
+======================================================================
+--- silver/spark/orders.parquet/ (plain Parquet directory)
+     11796  silver/spark/orders.parquet/_SUCCESS
+    139556  silver/spark/orders.parquet/part-00000-dbf16e54-34e4-4882-9945-1a0cc2a66be4-c000.snappy.parquet
+-> 1 Parquet data file (part-*) + _SUCCESS marker, no table metadata
+--- warehouse/silver/orders/ (Iceberg table)
+      1954  warehouse/silver/orders/data/00000-11-654ffe47-ebb3-4bea-b5ac-3d67f78a9202-0-00001.parquet
+      2201  warehouse/silver/orders/data/00000-24-64bcc8c1-8e33-402a-a7c6-d9d63399a52e-0-00001.parquet
+     84055  warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet
+      1916  warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet
+      7366  warehouse/silver/orders/metadata/49f26d42-c30f-40c7-9e6e-cd872b8dc621-m0.avro
+      7349  warehouse/silver/orders/metadata/51547ed8-d0fb-425a-803e-a9e3b2bb7f3b-m0.avro
+      7335  warehouse/silver/orders/metadata/91dae6f2-2cb1-496c-87b8-1cf3c09e2017-m0.avro
+      7294  warehouse/silver/orders/metadata/a6baa6e2-2caf-4387-beb1-af429a01a17d-m0.avro
+      4530  warehouse/silver/orders/metadata/snap-1518028581839795870-1-a6baa6e2-2caf-4387-beb1-af429a01a17d.avro
+      4457  warehouse/silver/orders/metadata/snap-2253097167504153472-1-51547ed8-d0fb-425a-803e-a9e3b2bb7f3b.avro
+      4628  warehouse/silver/orders/metadata/snap-3433385374990581503-1-49f26d42-c30f-40c7-9e6e-cd872b8dc621.avro
+      4584  warehouse/silver/orders/metadata/snap-8414721645107719496-1-91dae6f2-2cb1-496c-87b8-1cf3c09e2017.avro
+      1935  warehouse/silver/orders/metadata/v1.metadata.json
+      3005  warehouse/silver/orders/metadata/v2.metadata.json
+      4069  warehouse/silver/orders/metadata/v3.metadata.json
+      4596  warehouse/silver/orders/metadata/v4.metadata.json
+      5660  warehouse/silver/orders/metadata/v5.metadata.json
+         1  warehouse/silver/orders/metadata/version-hint.text
+-> 4 data file(s), 14 metadata file(s)
+
+======================================================================
+Exercise 1 - lab.silver.users as an Iceberg table
+======================================================================
+lab.silver.users: 50 rows
++-------------------+---------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id|operation|committed_at           |added|total|
++-------------------+---------+---------+-----------------------+-----+-----+
+|7205088140037685259|NULL     |overwrite|2026-11-06 13:04:27.112|50   |50   |
++-------------------+---------+---------+-----------------------+-----+-----+
+
+
+======================================================================
+Exercise 2 - append a new batch of users
+======================================================================
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id          |operation|committed_at           |added|total|
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|7205088140037685259|NULL               |overwrite|2026-11-06 13:04:27.112|50   |50   |
+|4285510792478442010|7205088140037685259|append   |2026-11-23 15:12:42.048|5    |55   |
++-------------------+-------------------+---------+-----------------------+-----+-----+
+
+
+======================================================================
+Exercise 3 - time travel before and after the append
+======================================================================
++------------+
+|users_before|
++------------+
+|          50|
++------------+
+
++-----------+
+|users_after|
++-----------+
+|         55|
++-----------+
+
++------------------+
+|          username|
++------------------+
+|  garzaanthony_new|
+|elizabethmiles_new|
+|       ithomas_new|
+|   blairamanda_new|
+|       kayla51_new|
++------------------+
+
+
+======================================================================
+Exercise 4 - add a country column and write with the evolved schema
+======================================================================
++---------+---------+-------+
+| col_name|data_type|comment|
++---------+---------+-------+
+|  user_id|   string|   NULL|
+| username|   string|   NULL|
+|     name|   string|   NULL|
+|      sex|   string|   NULL|
+|    email|   string|   NULL|
+|birthdate|     date|   NULL|
+|   street|   string|   NULL|
+|     city|   string|   NULL|
+|    state|   string|   NULL|
+| zip_code|   string|   NULL|
+|  country|   string|   NULL|
++---------+---------+-------+
+
++---------------+-----+
+|        country|users|
++---------------+-----+
+|             FR|    2|
+|NULL (old rows)|   55|
++---------------+-----+
+
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|snapshot_id        |parent_id          |operation|committed_at           |added|total|
++-------------------+-------------------+---------+-----------------------+-----+-----+
+|7205088140037685259|NULL               |overwrite|2026-11-06 13:04:27.112|50   |50   |
+|4285510792478442010|7205088140037685259|append   |2026-11-23 15:12:42.048|5    |55   |
+|7807586653919159402|4285510792478442010|append   |2026-11-23 15:12:47.107|2    |57   |
++-------------------+-------------------+---------+-----------------------+-----+-----+
+
+
+======================================================================
+Exercise 5 - S3 layout of the users and orders tables
+======================================================================
+--- warehouse/silver/orders/
+      1954  warehouse/silver/orders/data/00000-11-654ffe47-ebb3-4bea-b5ac-3d67f78a9202-0-00001.parquet
+      2201  warehouse/silver/orders/data/00000-24-64bcc8c1-8e33-402a-a7c6-d9d63399a52e-0-00001.parquet
+     84055  warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet
+      1916  warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet
+      7366  warehouse/silver/orders/metadata/49f26d42-c30f-40c7-9e6e-cd872b8dc621-m0.avro
+      7349  warehouse/silver/orders/metadata/51547ed8-d0fb-425a-803e-a9e3b2bb7f3b-m0.avro
+      7335  warehouse/silver/orders/metadata/91dae6f2-2cb1-496c-87b8-1cf3c09e2017-m0.avro
+      7294  warehouse/silver/orders/metadata/a6baa6e2-2caf-4387-beb1-af429a01a17d-m0.avro
+      4530  warehouse/silver/orders/metadata/snap-1518028581839795870-1-a6baa6e2-2caf-4387-beb1-af429a01a17d.avro
+      4457  warehouse/silver/orders/metadata/snap-2253097167504153472-1-51547ed8-d0fb-425a-803e-a9e3b2bb7f3b.avro
+      4628  warehouse/silver/orders/metadata/snap-3433385374990581503-1-49f26d42-c30f-40c7-9e6e-cd872b8dc621.avro
+      4584  warehouse/silver/orders/metadata/snap-8414721645107719496-1-91dae6f2-2cb1-496c-87b8-1cf3c09e2017.avro
+      1935  warehouse/silver/orders/metadata/v1.metadata.json
+      3005  warehouse/silver/orders/metadata/v2.metadata.json
+      4069  warehouse/silver/orders/metadata/v3.metadata.json
+      4596  warehouse/silver/orders/metadata/v4.metadata.json
+      5660  warehouse/silver/orders/metadata/v5.metadata.json
+         1  warehouse/silver/orders/metadata/version-hint.text
+-> 4 data file(s), 14 metadata file(s)
+4 snapshots, 4 current data files
+--- warehouse/silver/users/
+      3566  warehouse/silver/users/data/00000-34-316d999b-e9eb-41fe-a9f8-ea495234691c-0-00001.parquet
+      3529  warehouse/silver/users/data/00000-47-aefbb5bc-474d-41c9-b9f9-717849915811-0-00001.parquet
+      7434  warehouse/silver/users/data/00000-61-87b01722-adcc-4987-a3c3-c2b53c684272-0-00001.parquet
+      7801  warehouse/silver/users/metadata/0dbe4fcb-79f2-4dc8-85fa-b4f1fdaed5f4-m0.avro
+      7739  warehouse/silver/users/metadata/8475514c-af3b-4dc4-8d38-d841a20e7825-m0.avro
+      7742  warehouse/silver/users/metadata/9e20e461-ce55-48cc-8997-0b446105af26-m0.avro
+      4529  warehouse/silver/users/metadata/snap-4285510792478442010-1-8475514c-af3b-4dc4-8d38-d841a20e7825.avro
+      4455  warehouse/silver/users/metadata/snap-7205088140037685259-1-9e20e461-ce55-48cc-8997-0b446105af26.avro
+      4582  warehouse/silver/users/metadata/snap-7807586653919159402-1-0dbe4fcb-79f2-4dc8-85fa-b4f1fdaed5f4.avro
+      2204  warehouse/silver/users/metadata/v1.metadata.json
+      3263  warehouse/silver/users/metadata/v2.metadata.json
+      4067  warehouse/silver/users/metadata/v3.metadata.json
+      5127  warehouse/silver/users/metadata/v4.metadata.json
+         1  warehouse/silver/users/metadata/version-hint.text
+-> 3 data file(s), 11 metadata file(s)
+3 snapshots, 3 current data files
