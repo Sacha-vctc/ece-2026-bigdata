@@ -1,0 +1,360 @@
+########## STEP dev
+Polaris principal: dev | step: dev
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Two catalogs: lab (Hadoop, files in the bucket) and polaris (REST)
+======================================================================
++---------+
+|namespace|
++---------+
+|   silver|
++---------+
+
++---------+
+|namespace|
++---------+
++---------+
+
+
+======================================================================
+Register the Silver table in Polaris
+======================================================================
+version-hint.text: 5 -> s3a://user-s-vucetic-ece/warehouse/silver/orders/metadata/v5.metadata.json
++-------------------+-------------------+----------------------+
+|current_snapshot_id|total_records_count|total_data_files_count|
++-------------------+-------------------+----------------------+
+|3433385374990581503|2834               |4                     |
++-------------------+-------------------+----------------------+
+
++------+
+|orders|
++------+
+|  2834|
++------+
+
++------+
+|orders|
++------+
+|  2834|
++------+
+
+Objects under warehouse/silver/orders/: before 18, after 18
+New objects: []
+
+======================================================================
+Create tables as dev
+======================================================================
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
++---------+---------+-----------+
+
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|2253097167504153472|overwrite|2026-11-06 13:04:29.066|
+|1518028581839795870|append   |2026-11-06 13:04:47.262|
+|8414721645107719496|append   |2026-11-23 15:12:30.058|
+|3433385374990581503|append   |2026-11-23 15:12:36.147|
++-------------------+---------+-----------------------+
+
++-----+
+|users|
++-----+
+|   57|
++-----+
+
+warehouse/silver/orders/data/00000-11-654ffe47-ebb3-4bea-b5ac-3d67f78a9202-0-00001.parquet
+warehouse/silver/orders/data/00000-24-64bcc8c1-8e33-402a-a7c6-d9d63399a52e-0-00001.parquet
+warehouse/silver/orders/data/00000-65-e7b70344-343a-45e2-a4de-190e908046c8-0-00001.parquet
+warehouse/silver/orders/data/00001-151-8c84b5f0-277b-48d3-8943-2859cc9f0c5b-0-00001.parquet
+warehouse/silver/orders/metadata/49f26d42-c30f-40c7-9e6e-cd872b8dc621-m0.avro
+warehouse/silver/orders/metadata/51547ed8-d0fb-425a-803e-a9e3b2bb7f3b-m0.avro
+warehouse/silver/orders/metadata/91dae6f2-2cb1-496c-87b8-1cf3c09e2017-m0.avro
+warehouse/silver/orders/metadata/a6baa6e2-2caf-4387-beb1-af429a01a17d-m0.avro
+warehouse/silver/orders/metadata/snap-1518028581839795870-1-a6baa6e2-2caf-4387-beb1-af429a01a17d.avro
+warehouse/silver/orders/metadata/snap-2253097167504153472-1-51547ed8-d0fb-425a-803e-a9e3b2bb7f3b.avro
+warehouse/silver/orders/metadata/snap-3433385374990581503-1-49f26d42-c30f-40c7-9e6e-cd872b8dc621.avro
+warehouse/silver/orders/metadata/snap-8414721645107719496-1-91dae6f2-2cb1-496c-87b8-1cf3c09e2017.avro
+warehouse/silver/orders/metadata/v1.metadata.json
+warehouse/silver/orders/metadata/v2.metadata.json
+warehouse/silver/orders/metadata/v3.metadata.json
+warehouse/silver/orders/metadata/v4.metadata.json
+warehouse/silver/orders/metadata/v5.metadata.json
+warehouse/silver/orders/metadata/version-hint.text
+warehouse/silver/users/data/00000-34-316d999b-e9eb-41fe-a9f8-ea495234691c-0-00001.parquet
+warehouse/silver/users/data/00000-47-aefbb5bc-474d-41c9-b9f9-717849915811-0-00001.parquet
+warehouse/silver/users/data/00000-5-8da779c1-685b-484b-8a0b-8c4da2eeba41-0-00001.parquet
+warehouse/silver/users/data/00000-61-87b01722-adcc-4987-a3c3-c2b53c684272-0-00001.parquet
+warehouse/silver/users/metadata/00000-02808d35-aad6-4ea8-b7e0-62eb2b6919f8.metadata.json
+warehouse/silver/users/metadata/0dbe4fcb-79f2-4dc8-85fa-b4f1fdaed5f4-m0.avro
+warehouse/silver/users/metadata/8475514c-af3b-4dc4-8d38-d841a20e7825-m0.avro
+warehouse/silver/users/metadata/9e20e461-ce55-48cc-8997-0b446105af26-m0.avro
+warehouse/silver/users/metadata/f50e94ce-2a43-4883-8b92-6012a7a26f17-m0.avro
+warehouse/silver/users/metadata/snap-1514139165364410644-1-f50e94ce-2a43-4883-8b92-6012a7a26f17.avro
+warehouse/silver/users/metadata/snap-4285510792478442010-1-8475514c-af3b-4dc4-8d38-d841a20e7825.avro
+warehouse/silver/users/metadata/snap-7205088140037685259-1-9e20e461-ce55-48cc-8997-0b446105af26.avro
+warehouse/silver/users/metadata/snap-7807586653919159402-1-0dbe4fcb-79f2-4dc8-85fa-b4f1fdaed5f4.avro
+warehouse/silver/users/metadata/v1.metadata.json
+warehouse/silver/users/metadata/v2.metadata.json
+warehouse/silver/users/metadata/v3.metadata.json
+warehouse/silver/users/metadata/v4.metadata.json
+warehouse/silver/users/metadata/version-hint.text
+
+======================================================================
+Schema change as dev
+======================================================================
++---------+---------+-------+
+| col_name|data_type|comment|
++---------+---------+-------+
+|  user_id|   string|   NULL|
+| username|   string|   NULL|
+|     name|   string|   NULL|
+|      sex|   string|   NULL|
+|    email|   string|   NULL|
+|birthdate|     date|   NULL|
+|   street|   string|   NULL|
+|     city|   string|   NULL|
+|    state|   string|   NULL|
+| zip_code|   string|   NULL|
+|  country|   string|   NULL|
++---------+---------+-------+
+
++-----------------------+----------------------------------------------------------------------------------------------------------------+
+|timestamp              |file                                                                                                            |
++-----------------------+----------------------------------------------------------------------------------------------------------------+
+|2026-11-23 15:28:27.497|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00000-02808d35-aad6-4ea8-b7e0-62eb2b6919f8.metadata.json|
+|2026-11-23 15:28:32.598|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00001-673a1892-8205-4fca-addb-ca93646cc09d.metadata.json|
++-----------------------+----------------------------------------------------------------------------------------------------------------+
+
+EXIT 0
+
+
+########## STEP analyst
+Polaris principal: analyst | step: analyst
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Read as the analyst
+======================================================================
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|    users|      false|
+|   silver|   orders|      false|
++---------+---------+-----------+
+
++---------+------+
+|  product|orders|
++---------+------+
+|    bread|   459|
+|  brioche|   468|
+|   cookie|   470|
+|croissant|   491|
+|    donut|   462|
+|    drink|   484|
++---------+------+
+
+
+======================================================================
+Write as the analyst (expected: Forbidden)
+======================================================================
+15:41:36.504 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) is aborting.
+15:41:36.584 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) aborted.
+INSERT INTO polaris.silver.orders: FAILED -> org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'analyst' with activated PrincipalRoles '[data_analyst]' and activated grants via '[data_analyst, catalog_reader]' is not authorized for op ADD_TABLE_SNAPSHOT
+ALTER TABLE polaris.silver.users ADD COLUMN phone: FAILED -> org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'analyst' with activated PrincipalRoles '[data_analyst]' and activated grants via '[data_analyst, catalog_reader]' is not authorized for op ADD_TABLE_SCHEMA
+EXIT 0
+
+########## STEP dev-check (first run: exercise 1; the gold part failed with 'No space left on device' on the node /tmp)
+
+########## STEP dev-check
+Polaris principal: dev | step: dev-check
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Snapshots of silver.orders as dev, after the analyst's failed INSERT
+======================================================================
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|2253097167504153472|overwrite|2026-11-06 13:04:29.066|
+|1518028581839795870|append   |2026-11-06 13:04:47.262|
+|8414721645107719496|append   |2026-11-23 15:12:30.058|
+|3433385374990581503|append   |2026-11-23 15:12:36.147|
++-------------------+---------+-----------------------+
+
+
+======================================================================
+Exercise 1 - drop the country column
+======================================================================
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1514139165364410644|overwrite|2026-11-23 15:28:26.399|
++-------------------+---------+-----------------------+
+
++---------+---------+-------+
+| col_name|data_type|comment|
++---------+---------+-------+
+|  user_id|   string|   NULL|
+| username|   string|   NULL|
+|     name|   string|   NULL|
+|      sex|   string|   NULL|
+|    email|   string|   NULL|
+|birthdate|     date|   NULL|
+|   street|   string|   NULL|
+|     city|   string|   NULL|
+|    state|   string|   NULL|
+| zip_code|   string|   NULL|
++---------+---------+-------+
+
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1514139165364410644|overwrite|2026-11-23 15:28:26.399|
++-------------------+---------+-----------------------+
+
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|timestamp              |file                                                                                                            |latest_snapshot_id |latest_schema_id|
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|2026-11-23 15:28:27.497|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00000-02808d35-aad6-4ea8-b7e0-62eb2b6919f8.metadata.json|1514139165364410644|0               |
+|2026-11-23 15:28:32.598|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00001-673a1892-8205-4fca-addb-ca93646cc09d.metadata.json|1514139165364410644|0               |
+|2026-11-23 15:34:52.956|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00002-a4d472a6-e475-4605-9beb-8c80ab8334a9.metadata.json|1514139165364410644|0               |
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+
+
+
+########## STEP dev-check
+Polaris principal: dev | step: dev-check
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Snapshots of silver.orders as dev, after the analyst's failed INSERT
+======================================================================
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|2253097167504153472|overwrite|2026-11-06 13:04:29.066|
+|1518028581839795870|append   |2026-11-06 13:04:47.262|
+|8414721645107719496|append   |2026-11-23 15:12:30.058|
+|3433385374990581503|append   |2026-11-23 15:12:36.147|
++-------------------+---------+-----------------------+
+
+
+======================================================================
+Exercise 1 - drop the country column
+======================================================================
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1514139165364410644|overwrite|2026-11-23 15:28:26.399|
++-------------------+---------+-----------------------+
+
+country was already dropped by a previous run
++---------+---------+-------+
+| col_name|data_type|comment|
++---------+---------+-------+
+|  user_id|   string|   NULL|
+| username|   string|   NULL|
+|     name|   string|   NULL|
+|      sex|   string|   NULL|
+|    email|   string|   NULL|
+|birthdate|     date|   NULL|
+|   street|   string|   NULL|
+|     city|   string|   NULL|
+|    state|   string|   NULL|
+| zip_code|   string|   NULL|
++---------+---------+-------+
+
++-------------------+---------+-----------------------+
+|snapshot_id        |operation|committed_at           |
++-------------------+---------+-----------------------+
+|1514139165364410644|overwrite|2026-11-23 15:28:26.399|
++-------------------+---------+-----------------------+
+
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|timestamp              |file                                                                                                            |latest_snapshot_id |latest_schema_id|
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+|2026-11-23 15:28:27.497|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00000-02808d35-aad6-4ea8-b7e0-62eb2b6919f8.metadata.json|1514139165364410644|0               |
+|2026-11-23 15:28:32.598|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00001-673a1892-8205-4fca-addb-ca93646cc09d.metadata.json|1514139165364410644|0               |
+|2026-11-23 15:34:52.956|s3://user-s-vucetic-ece/warehouse/silver/users/metadata/00002-a4d472a6-e475-4605-9beb-8c80ab8334a9.metadata.json|1514139165364410644|0               |
++-----------------------+----------------------------------------------------------------------------------------------------------------+-------------------+----------------+
+
+
+======================================================================
+Exercise 2 - gold namespace and table, created as dev
+======================================================================
++---------+------+--------+
+|  product|orders|quantity|
++---------+------+--------+
+|    bread|   459|    1425|
+|  brioche|   468|    1424|
+|   cookie|   470|    1376|
+|croissant|   491|    1523|
+|    donut|   462|    1390|
+|    drink|   484|    1493|
++---------+------+--------+
+
+EXIT 0
+
+########## silver_reader_setup.sh
+Catalog role silver_reader: HTTP 201
+Grant TABLE_LIST on namespace silver: HTTP 201
+Grant TABLE_READ_PROPERTIES on namespace silver: HTTP 201
+Grant TABLE_READ_DATA on namespace silver: HTTP 201
+Grant NAMESPACE_READ_PROPERTIES on namespace silver: HTTP 201
+Principal role silver_data_reader: HTTP 201
+Catalog role -> principal role: HTTP 201
+Principal silver_reader: HTTP 201
+Credentials appended to ~/.polaris-credentials.env
+Principal role -> principal: HTTP 201
+--- Grants of silver_reader
+{"namespace":["silver"],"privilege":"TABLE_LIST","type":"namespace"}
+{"namespace":["silver"],"privilege":"TABLE_READ_PROPERTIES","type":"namespace"}
+{"namespace":["silver"],"privilege":"TABLE_READ_DATA","type":"namespace"}
+{"namespace":["silver"],"privilege":"NAMESPACE_READ_PROPERTIES","type":"namespace"}
+
+########## STEP silver-reader
+Polaris principal: silver_reader | step: silver-reader
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Exercise 2 - principal with the silver_reader catalog role
+======================================================================
+SHOW TABLES IN polaris.silver: SUCCEEDED
+SELECT FROM polaris.silver.orders: SUCCEEDED
++------+
+|orders|
++------+
+|  2834|
++------+
+
+SHOW TABLES IN polaris.gold (expected: Forbidden): FAILED -> org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_reader' with activated PrincipalRoles '[silver_data_reader]' and activated grants via '[silver_data_reader, silver_reader]' is not authorized for op LIST_TABLES
+SELECT FROM polaris.gold.orders_by_product (expected: Forbidden): FAILED -> org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_reader' with activated PrincipalRoles '[silver_data_reader]' and activated grants via '[silver_data_reader, silver_reader]' is not authorized for op LOAD_TABLE
+15:42:11.945 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) is aborting.
+15:42:12.044 [Thread-5] ERROR org.apache.spark.sql.execution.datasources.v2.AppendDataExec - Data source write support IcebergBatchWrite(table=polaris.silver.orders, format=PARQUET) aborted.
+INSERT INTO polaris.silver.orders (expected: Forbidden): FAILED -> org.apache.iceberg.exceptions.ForbiddenException: Forbidden: Principal 'silver_reader' with activated PrincipalRoles '[silver_data_reader]' and activated grants via '[silver_data_reader, silver_reader]' is not authorized for op ADD_TABLE_SNAPSHOT
+EXIT 0
+
+########## STEP cleanup
+Polaris principal: dev | step: cleanup
+fs.s3.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+
+======================================================================
+Cleanup as dev (silver.orders is kept for the Trino lab)
+======================================================================
++---------+
+|namespace|
++---------+
+|   silver|
++---------+
+
++---------+---------+-----------+
+|namespace|tableName|isTemporary|
++---------+---------+-----------+
+|   silver|   orders|      false|
++---------+---------+-----------+
+
+EXIT 0

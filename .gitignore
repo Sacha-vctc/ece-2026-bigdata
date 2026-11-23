@@ -16,3 +16,5 @@ warehouse/*/*/data/
 .ivy2/
 .spark-tmp/
 .polaris-credentials.env
+.lab_env.sh
+.steps/
